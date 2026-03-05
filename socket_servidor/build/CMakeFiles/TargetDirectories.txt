@@ -1,0 +1,7 @@
+/home/samuel/projects/socket_servidor/build/CMakeFiles/socket_servidor.dir
+/home/samuel/projects/socket_servidor/build/CMakeFiles/edit_cache.dir
+/home/samuel/projects/socket_servidor/build/CMakeFiles/rebuild_cache.dir
+/home/samuel/projects/socket_servidor/build/CMakeFiles/list_install_components.dir
+/home/samuel/projects/socket_servidor/build/CMakeFiles/install.dir
+/home/samuel/projects/socket_servidor/build/CMakeFiles/install/local.dir
+/home/samuel/projects/socket_servidor/build/CMakeFiles/install/strip.dir

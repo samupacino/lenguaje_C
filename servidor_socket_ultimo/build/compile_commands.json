@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/samuel/projects/servidor_socket_ultimo/build",
+  "command": "/usr/bin/cc   -g -o CMakeFiles/servidor_socket_ultimo.dir/main.c.o -c /home/samuel/projects/servidor_socket_ultimo/main.c",
+  "file": "/home/samuel/projects/servidor_socket_ultimo/main.c",
+  "output": "CMakeFiles/servidor_socket_ultimo.dir/main.c.o"
+}
+]

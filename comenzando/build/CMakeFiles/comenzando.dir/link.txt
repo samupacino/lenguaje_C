@@ -1,0 +1,1 @@
+/usr/bin/cc -g -rdynamic CMakeFiles/comenzando.dir/main.c.o -o comenzando 

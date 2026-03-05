@@ -1,0 +1,119 @@
+
+“Tanto connect() como write() generan tráfico real en la red. Durante connect(), el kernel 
+encapsula y transmite los segmentos TCP de establecimiento de conexión, resolviendo direcciones MAC 
+mediante ARP si es necesario. Durante write(), 
+el mismo mecanismo se utiliza para enviar datos de aplicación.”
+
+
+
+/*
+ * ========================= LIBRERÍAS DE RED (C / POSIX) =========================
+ *
+ * <sys/socket.h>
+ * -------------------------------------------------------------------------------
+ * ¿Para qué sirve?
+ *   Define la API de SOCKETS del sistema operativo.
+ *
+ * ¿Qué me permite hacer?
+ *   - Crear sockets: socket()
+ *   - Conectarme a un servidor: connect()
+ *   - Asociar IP/puerto: bind()
+ *   - Escuchar conexiones: listen()
+ *   - Aceptar clientes: accept()
+ *   - Enviar/recibir datos: send(), recv()
+ *
+ * Concepto clave:
+ *   Aquí se define el SOCKET como objeto lógico del kernel.
+ *   El socket NO es la red, es la interfaz entre mi programa y el kernel.
+ *
+ * Uso típico:
+ *   socket(), connect(), bind(), listen(), accept()
+ */
+
+
+/*
+ * <netinet/in.h>
+ * -------------------------------------------------------------------------------
+ * ¿Para qué sirve?
+ *   Define TODO lo relacionado con direcciones IP, puertos y byte order.
+ *
+ * ¿Qué me permite hacer?
+ *   - Usar direcciones IPv4 / IPv6:
+ *       struct sockaddr_in
+ *       struct sockaddr_in6
+ *   - Definir familias de direcciones:
+ *       AF_INET, AF_INET6
+ *   - Convertir números al formato de red (endianness):
+ *       htons(), ntohs()
+ *       htonl(), ntohl()
+ *   - Usar tamaños correctos para IP en texto:
+ *       INET_ADDRSTRLEN
+ *       INET6_ADDRSTRLEN
+ *
+ * Concepto clave:
+ *   La red usa BIG-ENDIAN (network byte order).
+ *   Esta librería asegura que puertos e IPs estén en el formato correcto.
+ *
+ * Uso típico:
+ *   sockaddr_in, sin_port, htons(), AF_INET
+ */
+
+
+/*
+ * <arpa/inet.h>
+ * -------------------------------------------------------------------------------
+ * ¿Para qué sirve?
+ *   Convierte direcciones IP entre formato BINARIO y TEXTO.
+ *
+ * ¿Qué me permite hacer?
+ *   - Convertir IP binaria → texto:
+ *       inet_ntop()
+ *   - Convertir IP texto → binaria:
+ *       inet_pton()
+ *
+ * Concepto clave:
+ *   El kernel trabaja con IPs en binario.
+ *   Los humanos trabajamos con IPs en texto (ej: "192.168.1.1").
+ *   Esta librería traduce entre ambos mundos.
+ *
+ * Uso típico:
+ *   inet_ntop(AF_INET, ...), inet_pton(AF_INET, ...)
+ */
+
+
+/*
+ * <netdb.h>
+ * -------------------------------------------------------------------------------
+ * ¿Para qué sirve?
+ *   Acceso a la base de datos de red del sistema (DNS, /etc/hosts).
+ *
+ * ¿Qué me permite hacer?
+ *   - Resolver nombres de dominio a IP:
+ *       gethostbyname()        (LEGADO)
+ *       getaddrinfo()          (MODERNO)
+ *   - Resolver IP a nombre:
+ *       getnameinfo()
+ *
+ * Concepto clave:
+ *   Traduce nombres legibles (example.com, api.test)
+ *   a direcciones IP que entiende el kernel.
+ *
+ * Uso típico:
+ *   gethostbyname("example.com")
+ *   getaddrinfo("example.com", "80", ...)
+ */
+
+
+/*
+ * ========================= RESUMEN MENTAL RÁPIDO =========================
+ *
+ * socket() / connect()         -> <sys/socket.h>
+ * IP / puerto / htons()        -> <netinet/in.h>
+ * IP binario <-> texto         -> <arpa/inet.h>
+ * DNS (nombre -> IP)           -> <netdb.h>
+ *
+ * Regla de oro:
+ *   - El kernel NO entiende HTTP
+ *   - El kernel NO entiende texto
+ *   - El kernel SOLO entiende bytes, IPs y puertos
+ */

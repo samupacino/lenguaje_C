@@ -1,0 +1,1 @@
+/usr/bin/cc -g -rdynamic CMakeFiles/servidor_socket_ultimo.dir/main.c.o -o servidor_socket_ultimo 

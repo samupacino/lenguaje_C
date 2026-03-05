@@ -1,0 +1,7 @@
+/home/samuel/projects/cliente_socket/build/CMakeFiles/cliente_socket.dir
+/home/samuel/projects/cliente_socket/build/CMakeFiles/edit_cache.dir
+/home/samuel/projects/cliente_socket/build/CMakeFiles/rebuild_cache.dir
+/home/samuel/projects/cliente_socket/build/CMakeFiles/list_install_components.dir
+/home/samuel/projects/cliente_socket/build/CMakeFiles/install.dir
+/home/samuel/projects/cliente_socket/build/CMakeFiles/install/local.dir
+/home/samuel/projects/cliente_socket/build/CMakeFiles/install/strip.dir

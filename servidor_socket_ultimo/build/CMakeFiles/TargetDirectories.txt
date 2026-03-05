@@ -1,0 +1,7 @@
+/home/samuel/projects/servidor_socket_ultimo/build/CMakeFiles/servidor_socket_ultimo.dir
+/home/samuel/projects/servidor_socket_ultimo/build/CMakeFiles/edit_cache.dir
+/home/samuel/projects/servidor_socket_ultimo/build/CMakeFiles/rebuild_cache.dir
+/home/samuel/projects/servidor_socket_ultimo/build/CMakeFiles/list_install_components.dir
+/home/samuel/projects/servidor_socket_ultimo/build/CMakeFiles/install.dir
+/home/samuel/projects/servidor_socket_ultimo/build/CMakeFiles/install/local.dir
+/home/samuel/projects/servidor_socket_ultimo/build/CMakeFiles/install/strip.dir

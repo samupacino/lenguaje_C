@@ -1,0 +1,7 @@
+/home/samuel/projects/FINAL_SOCKET/build/CMakeFiles/final_socket.dir
+/home/samuel/projects/FINAL_SOCKET/build/CMakeFiles/edit_cache.dir
+/home/samuel/projects/FINAL_SOCKET/build/CMakeFiles/rebuild_cache.dir
+/home/samuel/projects/FINAL_SOCKET/build/CMakeFiles/list_install_components.dir
+/home/samuel/projects/FINAL_SOCKET/build/CMakeFiles/install.dir
+/home/samuel/projects/FINAL_SOCKET/build/CMakeFiles/install/local.dir
+/home/samuel/projects/FINAL_SOCKET/build/CMakeFiles/install/strip.dir

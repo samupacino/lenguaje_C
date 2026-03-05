@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/samuel/projects/FINAL_SOCKET/build",
+  "command": "/usr/bin/cc   -g -o CMakeFiles/final_socket.dir/main.c.o -c /home/samuel/projects/FINAL_SOCKET/main.c",
+  "file": "/home/samuel/projects/FINAL_SOCKET/main.c",
+  "output": "CMakeFiles/final_socket.dir/main.c.o"
+}
+]

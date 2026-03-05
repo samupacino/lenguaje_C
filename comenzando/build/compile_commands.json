@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/samuel/projects/comenzando/build",
+  "command": "/usr/bin/cc   -g -o CMakeFiles/comenzando.dir/main.c.o -c /home/samuel/projects/comenzando/main.c",
+  "file": "/home/samuel/projects/comenzando/main.c",
+  "output": "CMakeFiles/comenzando.dir/main.c.o"
+}
+]
