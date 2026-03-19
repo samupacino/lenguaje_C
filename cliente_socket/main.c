@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
 {
 
 
-    const char *host = "localhost";
+    const char *host = "api.test";
     struct hostent *hosting = gethostbyname(host);
 
     if(!hosting){
@@ -33,7 +33,7 @@ int main(int argc, char *argv[])
 
     struct sockaddr_in configuracion;
     configuracion.sin_family = AF_INET;
-    configuracion.sin_port = htons(8080);
+    configuracion.sin_port = htons(80);
     memcpy(&configuracion.sin_addr, hosting->h_addr_list[0], hosting->h_length);
 
     int descriptor_socket = socket(AF_INET, SOCK_STREAM, 0);
@@ -58,14 +58,13 @@ int main(int argc, char *argv[])
     "Connection: Close\r\n"
     "\r\n";
 
+
     size_t longitud_http = strlen(http);
     size_t total=0;
 
     while(total < longitud_http){
 
         ssize_t escrito_socket = write(descriptor_socket, http + total, longitud_http - total);
-
-
 
 
         if(escrito_socket < 0){
@@ -80,11 +79,7 @@ int main(int argc, char *argv[])
         total = total + (size_t)escrito_socket;
 
     }
-
-
-
-
-
+    shutdown(descriptor_socket,SHUT_WR);
 
     char respuesta[4096];
 

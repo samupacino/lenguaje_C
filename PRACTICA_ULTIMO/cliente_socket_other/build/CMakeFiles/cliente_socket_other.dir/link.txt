@@ -1,0 +1,1 @@
+/usr/bin/cc -g -rdynamic CMakeFiles/cliente_socket_other.dir/main.c.o -o cliente_socket_other 

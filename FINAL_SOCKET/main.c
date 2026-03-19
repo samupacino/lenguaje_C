@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
     //inet_pton(AF_INET, hosting->h_addr_list[0], ip);
     inet_ntop(AF_INET, hosting->h_addr_list[0], ip, INET_ADDRSTRLEN);
 
-    printf("\n%s\n", ip);
+    //printf("\n%s\n", ip);
 
 
     struct sockaddr_in configuracion;
@@ -58,12 +58,12 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    const char *HTTP = "HOLA SAMUEL SOY EL CLIENTE JAJA\n";
-    /*const char *HTTP =
+    //const char *HTTP = "HOLA SAMUEL SOY EL CLIENTE JAJA\n";
+    const char *HTTP =
     "GET / HTTP/1.1\r\n"
     "Host: api.test\r\n"
     "Connection: Close\r\n"
-    "\r\n";*/
+    "\r\n";
 
     int longitud_texto = strlen(HTTP);
     int total = 0;

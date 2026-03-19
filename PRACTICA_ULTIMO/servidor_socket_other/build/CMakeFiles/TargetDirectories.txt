@@ -1,0 +1,7 @@
+/home/samuel/projects/PRACTICA_ULTIMO/servidor_socket_other/build/CMakeFiles/servidor_socket_other.dir
+/home/samuel/projects/PRACTICA_ULTIMO/servidor_socket_other/build/CMakeFiles/edit_cache.dir
+/home/samuel/projects/PRACTICA_ULTIMO/servidor_socket_other/build/CMakeFiles/rebuild_cache.dir
+/home/samuel/projects/PRACTICA_ULTIMO/servidor_socket_other/build/CMakeFiles/list_install_components.dir
+/home/samuel/projects/PRACTICA_ULTIMO/servidor_socket_other/build/CMakeFiles/install.dir
+/home/samuel/projects/PRACTICA_ULTIMO/servidor_socket_other/build/CMakeFiles/install/local.dir
+/home/samuel/projects/PRACTICA_ULTIMO/servidor_socket_other/build/CMakeFiles/install/strip.dir

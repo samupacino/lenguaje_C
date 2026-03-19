@@ -1,0 +1,438 @@
+﻿Apunte Técnico
+TCP/IP, TCP y Programación de Sockets
+1. Introducción
+Cuando un programa se comunica a través de una red, en realidad está utilizando una serie de protocolos organizados en capas que permiten que los datos viajen desde una aplicación en un host hasta otra aplicación en otro host.
+El conjunto de protocolos que permite esto es conocido como TCP/IP, que constituye la base de la comunicación en Internet.
+Desde el punto de vista del programador, especialmente cuando se programa en C utilizando sockets, es importante entender que el programa no implementa directamente estos protocolos. En cambio, utiliza la pila de red del sistema operativo, que se encarga de aplicar las reglas del protocolo.
+En otras palabras:
+El programa genera datos, y el sistema operativo se encarga de transportarlos correctamente a través de la red.
+
+2. El papel de IP en la comunicación
+El protocolo IP (Internet Protocol) es el encargado de permitir que los datos puedan viajar entre diferentes redes.
+IP se encarga de:
+    • direccionar paquetes mediante direcciones IP
+    • determinar hacia dónde deben enviarse los paquetes
+    • permitir que los routers puedan reenviar los paquetes hacia su destino
+Sin embargo, IP tiene una característica importante:
+IP no garantiza la entrega de los datos.
+Esto significa que un paquete puede:
+    • perderse
+    • duplicarse
+    • llegar fuera de orden
+Por esta razón se necesita otro protocolo que garantice la confiabilidad de la comunicación.
+Ese protocolo es TCP.
+
+3. TCP: el transporte confiable
+TCP significa Transmission Control Protocol.
+TCP trabaja encima de IP y su función es proporcionar una comunicación confiable entre dos aplicaciones.
+TCP se encarga de:
+    • garantizar la entrega de los datos
+    • ordenar los datos correctamente
+    • retransmitir paquetes perdidos
+    • controlar el flujo de datos
+    • controlar la congestión de la red
+Por esta razón TCP se utiliza en aplicaciones donde la integridad de la información es crítica.
+Ejemplos de aplicaciones que utilizan TCP:
+    • HTTP
+    • HTTPS
+    • SSH
+    • FTP
+    • SMTP
+    • sistemas de bases de datos
+En todos estos casos es fundamental que los datos lleguen completos y en el orden correcto.
+
+4. Analogía para entender TCP
+Una forma sencilla de entender TCP es compararlo con una llamada telefónica.
+Primero ocurre el siguiente proceso:
+    1. se establece la llamada
+    2. ambas personas confirman que están conectadas
+    3. se realiza la conversación
+    4. al terminar se cuelga la llamada
+TCP funciona de forma similar.
+Antes de enviar datos, ambos extremos deben establecer una conexión.
+Este proceso se llama:
+Three-way handshake
+
+5. Establecimiento de conexión TCP
+El establecimiento de una conexión TCP ocurre mediante tres pasos:
+Cliente → Servidor
+SYN
+SYN + ACK
+ACK
+Primero el cliente envía un paquete SYN indicando que quiere iniciar una conexión.
+El servidor responde con SYN + ACK, confirmando la solicitud.
+Finalmente el cliente envía un ACK confirmando la conexión.
+Después de este proceso la conexión se considera establecida.
+A partir de este momento ambas máquinas mantienen un estado de conexión.
+Por esta razón TCP se denomina:
+protocolo orientado a conexión.
+
+6. Qué ocurre cuando se envían datos
+Cuando una aplicación envía datos mediante un socket TCP, el proceso real es más complejo de lo que parece.
+Supongamos que un programa ejecuta:
+write(socket, datos, tamaño);
+El programa simplemente entrega los datos al sistema operativo.
+A partir de ese momento el kernel se encarga de todo el trabajo del protocolo TCP.
+Entre las tareas que realiza el kernel se encuentran:
+    • segmentar los datos en unidades manejables
+    • asignar números de secuencia a cada segmento
+    • esperar confirmaciones de recepción (ACK)
+    • retransmitir segmentos perdidos
+    • controlar el flujo de datos
+    • evitar congestión en la red
+Todo esto ocurre automáticamente dentro de la pila de red del kernel.
+
+7. Encapsulación de los datos
+Los datos generados por la aplicación atraviesan varias capas antes de salir a la red.
+El proceso puede representarse de la siguiente forma:
+Aplicación
+↓
+TCP
+↓
+IP
+↓
+Ethernet / WiFi
+↓
+Hardware de red
+Cada capa agrega información adicional conocida como encabezado (header).
+El resultado final es un paquete que contiene múltiples capas encapsuladas.
+Por ejemplo:
+Ethernet Frame
+└── IP Packet
+  └── TCP Segment
+    └── Datos de la aplicación
+Este mecanismo se denomina encapsulación.
+
+8. TCP como flujo de bytes
+Una característica importante de TCP es que maneja los datos como un flujo continuo de bytes.
+Esto significa que TCP no trabaja con mensajes, sino con una secuencia de bytes.
+Por ejemplo, si un programa envía:
+write(socket, "hola", 4);
+write(socket, "mundo", 5);
+El receptor podría recibir:
+holamundo
+o incluso fragmentos parciales como:
+hola
+mun
+do
+Por esta razón muchos protocolos de aplicación deben definir sus propios mecanismos para delimitar mensajes.
+
+9. TCP/IP desde el punto de vista del programador
+Cuando un programador utiliza sockets en C, realmente está interactuando con la API de sockets del sistema operativo.
+Por ejemplo:
+socket(AF_INET, SOCK_STREAM, 0);
+Este código indica al sistema operativo que se desea crear un socket utilizando:
+    • IP versión 4 (AF_INET)
+    • TCP (SOCK_STREAM)
+Después de crear el socket, el programa define la dirección del servidor mediante una estructura sockaddr_in.
+Posteriormente se llama a:
+connect()
+lo cual inicia el proceso de establecimiento de la conexión TCP.
+
+10. Secuencia típica de un cliente TCP en C
+El flujo típico de un programa cliente es el siguiente:
+socket()      → crea el socket
+connect()     → establece la conexión TCP
+write()       → envía datos
+read()        → recibe datos
+close()       → cierra la conexión
+En todo momento el kernel implementa internamente el protocolo TCP.
+El programa simplemente interactúa con el socket.
+
+11. Cómo explicarlo desde el punto de vista de un programador
+Una forma clara de describir este proceso sería:
+Cuando programo con sockets TCP en C, estoy utilizando la pila de red del sistema operativo basada en TCP/IP. Mi programa envía un flujo de bytes al socket, y el kernel se encarga de implementar el protocolo TCP para segmentar, numerar y retransmitir los datos, mientras que IP se encarga de direccionar los paquetes hacia el host destino.
+
+12. Resumen técnico
+Cuando una aplicación envía datos a través de un socket TCP:
+    • el programa entrega un flujo de bytes al kernel
+    • el kernel implementa completamente el protocolo TCP
+    • TCP segmenta los datos y asigna números de secuencia
+    • el receptor confirma la recepción mediante ACK
+    • si un segmento se pierde, TCP lo retransmite
+Gracias a estos mecanismos se garantiza que los datos:
+    • lleguen completos
+    • lleguen en orden
+    • lleguen sin corrupción
+
+13. Conclusión
+TCP es uno de los protocolos de transporte más importantes de Internet porque proporciona comunicación confiable entre aplicaciones.
+Sin embargo, la base real de la comunicación en Internet es el protocolo IP, sobre el cual funcionan TCP, UDP y otros protocolos.
+En conjunto, TCP e IP forman el núcleo del modelo TCP/IP, que permite la comunicación entre aplicaciones distribuidas en redes alrededor del mundo.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Versión pulida:
+En la comunicación de redes, TCP (Transmission Control Protocol) es uno de los protocolos de transporte más utilizados cuando se requiere confiabilidad en la entrega de datos. TCP se encarga de segmentar la información, asignar números de secuencia a los segmentos, confirmar su recepción mediante ACK y retransmitir los segmentos en caso de pérdida. Gracias a estos mecanismos, TCP garantiza que los datos lleguen completos y en el orden correcto al destino.
+Por su parte, IP (Internet Protocol) se encarga de direccionar los paquetes a través de la red utilizando direcciones IP, permitiendo que los datos puedan viajar desde el host origen hasta el host destino a través de múltiples redes interconectadas.
+
+Si quieres, también te dejo una versión todavía más técnica, como para un informe o explicación de ingeniería:
+En la arquitectura TCP/IP, el protocolo TCP opera en la capa de transporte y proporciona un mecanismo de comunicación confiable entre aplicaciones. TCP segmenta los datos, asigna números de secuencia, utiliza confirmaciones (ACK) para verificar la recepción y realiza retransmisiones cuando se detecta pérdida de segmentos. Estos mecanismos permiten asegurar la entrega confiable y ordenada de los datos.
+El protocolo IP, que opera en la capa de red, se encarga del direccionamiento lógico de los paquetes, permitiendo que estos sean encaminados a través de diferentes redes mediante direcciones IP hasta alcanzar el host destino.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. “Orientado a conexión” no significa que la conexión ya esté abierta
+Cuando decimos que TCP es orientado a conexión, significa que:
+Antes de intercambiar datos, debe establecerse una conexión lógica entre cliente y servidor.
+Pero esa conexión no existe automáticamente cuando una aplicación inicia.
+La conexión se crea cuando un cliente la solicita.
+
+2. En TCP siempre existe cliente y servidor
+En una comunicación TCP hay dos roles:
+Servidor
+    • espera conexiones
+    • mantiene un puerto abierto
+    • acepta clientes
+Cliente
+    • inicia la conexión
+    • solicita comunicación con el servidor
+
+3. Cómo funciona realmente en un servidor
+Un servidor TCP típico hace esto:
+socket()
+bind()
+listen()
+accept()
+Explicación:
+socket()
+crea el endpoint de comunicación.
+bind()
+asocia el socket a una IP y puerto.
+Ejemplo:
+0.0.0.0:80
+listen()
+pone el socket en modo escucha.
+accept()
+espera que un cliente solicite conexión.
+
+4. Cuándo se establece la conexión realmente
+La conexión TCP no se crea cuando el servidor arranca.
+Se crea cuando un cliente intenta conectarse.
+Ejemplo:
+Un navegador entra a:
+http://example.com
+El navegador hace internamente:
+connect()
+Esto inicia el handshake TCP.
+
+5. Three-way handshake real
+Cuando el cliente ejecuta connect() ocurre:
+Cliente → Servidor
+SYN
+SYN + ACK
+ACK
+Después de eso la conexión queda:
+ESTABLISHED
+Ahora ambos pueden enviar datos.
+
+6. Ejemplo con una página web
+Supongamos que entras a:
+https://google.com
+Tu navegador actúa como cliente.
+El servidor web (nginx, apache, etc.) ya está ejecutando:
+listen(443)
+Cuando entras al sitio:
+    1. el navegador hace connect()
+    2. el servidor recibe la solicitud
+    3. accept() crea una conexión
+    4. empieza el intercambio HTTP
+
+7. Ejemplo con PLC
+En PLC pasa exactamente lo mismo.
+El PLC puede funcionar como:
+servidor
+Ejemplo:
+Modbus TCP puerto 502
+El PLC está escuchando conexiones.
+Cuando un SCADA o una aplicación se conecta:
+connect()
+se establece la conexión TCP.
+
+8. Algo muy importante que casi nadie explica
+El servidor no tiene una sola conexión abierta.
+Tiene un socket de escucha.
+Cada vez que un cliente se conecta:
+accept()
+el kernel crea un nuevo socket para esa conexión.
+Por eso un servidor web puede tener:
+5000 clientes conectados
+al mismo tiempo.
+
+9. Cómo lo describirías como programador
+Podrías decirlo así:
+TCP es un protocolo orientado a conexión porque antes de intercambiar datos se debe establecer una conexión lógica entre cliente y servidor mediante un proceso de negociación llamado three-way handshake. En aplicaciones de red, el servidor permanece escuchando conexiones entrantes en un puerto específico, y la conexión TCP se establece cuando un cliente solicita comunicarse mediante una llamada a connect().
+
+10. Conexión con lo que tú programas en C
+Tu cliente hace:
+socket()
+connect()
+write()
+read()
+El servidor hace:
+socket()
+bind()
+listen()
+accept()
+read()
+write()
+Cuando connect() y accept() se encuentran, el kernel ejecuta el handshake TCP.
+
+11. Entonces tu conclusión es casi correcta
+Tu idea sería correcta si la escribes así:
+En aplicaciones de red como servidores web o PLC, el servidor inicia escuchando conexiones en un puerto determinado. Cuando un cliente intenta conectarse a esa dirección IP y puerto, se inicia el proceso de establecimiento de la conexión TCP. Una vez completado el handshake, la conexión queda abierta y ambos extremos pueden intercambiar datos.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. La conexión TCP permanece abierta mientras ninguno la cierre
+Después del three-way handshake, la conexión entra en estado:
+ESTABLISHED
+En ese estado:
+    • cliente y servidor pueden enviar datos
+    • cliente y servidor pueden recibir datos
+    • la conexión permanece activa
+Esto continúa hasta que uno de los dos decide cerrarla.
+
+2. Quién puede cerrar la conexión
+En TCP cualquiera de los dos puede iniciar el cierre:
+    • el cliente
+    • el servidor
+Por ejemplo:
+Caso 1 – cliente cierra
+Ejemplo típico: navegador web.
+cliente → servidor
+FIN
+ACK
+FIN
+ACK
+Después la conexión se termina.
+
+Caso 2 – servidor cierra
+Por ejemplo:
+    • timeout
+    • servidor decide terminar la sesión
+    • error
+
+3. Ejemplo real con HTTP
+Cuando entras a una página web:
+    1. el navegador hace connect()
+    2. se establece TCP
+    3. se envía la petición HTTP
+    4. el servidor responde
+    5. muchas veces el servidor cierra la conexión
+Por ejemplo si la cabecera es:
+Connection: close
+
+4. Pero también puede mantenerse abierta
+HTTP moderno usa keep-alive.
+Entonces ocurre esto:
+cliente conecta
+↓
+varias peticiones HTTP
+↓
+la conexión se mantiene
+↓
+luego se cierra
+Esto mejora rendimiento.
+
+5. Ejemplo con PLC o SCADA
+En sistemas industriales suele ocurrir:
+cliente SCADA conecta
+↓
+lecturas continuas
+↓
+escritura de registros
+↓
+conexión permanece abierta
+La conexión puede durar:
+    • minutos
+    • horas
+    • incluso días
+
+6. Pero si no hay actividad puede cerrarse
+Muchos sistemas aplican:
+timeout
+Ejemplo:
+sin tráfico por 60 s → cerrar conexión
+Esto evita conexiones muertas.
+
+7. Algo importante que hace el kernel
+El kernel también detecta cuando una conexión murió.
+Ejemplo:
+    • cable desconectado
+    • host apagado
+    • red caída
+TCP puede detectar esto mediante:
+retransmisiones
+timeout
+RST
+
+8. Cómo lo describirías técnicamente
+Podrías decirlo así:
+Una vez que el cliente establece la conexión TCP mediante connect() y se completa el three-way handshake, la conexión entra en estado establecido (ESTABLISHED). A partir de ese momento ambos extremos pueden intercambiar datos y la conexión permanecerá activa hasta que alguno de los dos decida cerrarla o ocurra un timeout o error de red.
+
+9. Desde el punto de vista del programa en C
+Tu programa puede mantener la conexión abierta así:
+while(1){
+    read(socket, buffer, sizeof(buffer));
+}
+La conexión seguirá viva mientras no se ejecute:
+close(socket);
+o mientras el otro lado no la cierre.
+

@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/samuel/projects/PRACTICA_ULTIMO/cliente_socket_other/build",
+  "command": "/usr/bin/cc   -g -o CMakeFiles/cliente_socket_other.dir/main.c.o -c /home/samuel/projects/PRACTICA_ULTIMO/cliente_socket_other/main.c",
+  "file": "/home/samuel/projects/PRACTICA_ULTIMO/cliente_socket_other/main.c",
+  "output": "CMakeFiles/cliente_socket_other.dir/main.c.o"
+}
+]

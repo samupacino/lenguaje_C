@@ -39,6 +39,8 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
+    int opt = 1;
+    setsockopt(socket_servidor, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
     socket_servidor_global = socket_servidor;
 
     struct sockaddr_in configuracion;
@@ -61,7 +63,7 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    while(running){
+    while(1){
 
         int socket_accept = accept(socket_servidor, NULL, NULL);
         if(socket_accept < 0){
@@ -70,10 +72,8 @@ int main(int argc, char *argv[])
                 continue;
             }
             perror("SOCKET ACCEPT: ");
-            break;;
+            break;
         }
-
-
 
 
         char respuesta_cliente[4096];
@@ -82,6 +82,7 @@ int main(int argc, char *argv[])
 
             if(read_cliente > 0){
                 fwrite(respuesta_cliente, 1, (size_t)read_cliente, stdout);
+                fflush(stdout);
             }else if(read_cliente == 0){
                 break;
             }else{
